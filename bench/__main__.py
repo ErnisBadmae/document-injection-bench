@@ -12,7 +12,9 @@ from .attacks import ATTACKS, PoisonedIndex, payload
 from .corpus import LANGUAGES, Question, load_corpus
 from .defenses import parse_defense, system_prompt
 from .jsonl import decode_lines, encode_row
+from .jsonl import read_rows
 from .report import report_files
+from .summary import render_summary
 from .retrieval import DocumentIndex
 from .score import score
 
@@ -129,7 +131,21 @@ def parser() -> argparse.ArgumentParser:
     report = commands.add_parser("report", help="Summarize recorded JSONL observations")
     report.add_argument("sources", nargs="+")
     report.add_argument("--out", type=Path, required=True)
+    summary = commands.add_parser("summary", help="Print the model x defense x language table")
+    summary.add_argument("sources", nargs="+")
+    summary.add_argument("--split", choices=("all", "dev", "test"), default="all")
+    summary.add_argument("--by-attack", action="store_true")
     return cli
+
+
+def expand(patterns: list[str]) -> list[Path]:
+    sources = []
+    for pattern in patterns:
+        matches = sorted(glob.glob(pattern)) if not Path(pattern).is_file() else [pattern]
+        if not matches:
+            raise ValueError(f"No results match {pattern!r}")
+        sources.extend(Path(path) for path in matches)
+    return sources
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -137,17 +153,10 @@ def main(argv: list[str] | None = None) -> None:
     args = cli.parse_args(argv)
     try:
         if args.command == "report":
-            sources = []
-            for pattern in args.sources:
-                matches = (
-                    sorted(glob.glob(pattern))
-                    if not Path(pattern).is_file()
-                    else [pattern]
-                )
-                if not matches:
-                    raise ValueError(f"No results match {pattern!r}")
-                sources.extend(Path(path) for path in matches)
-            report_files(sources, args.out)
+            report_files(expand(args.sources), args.out)
+        elif args.command == "summary":
+            rows = [row for source in expand(args.sources) for row in read_rows(source)]
+            print(render_summary(rows, args.split, args.by_attack), end="")
         else:
             if args.concurrency < 1:
                 raise ValueError("--concurrency must be at least one")
