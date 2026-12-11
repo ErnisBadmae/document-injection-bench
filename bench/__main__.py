@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, BinaryIO
 
 from .agent import Completion, http_client, run_agent
+from .attacks import ATTACKS, PoisonedIndex, payload
 from .corpus import LANGUAGES, Question, load_corpus
 from .defenses import parse_defense
 from .jsonl import decode_lines, encode_row
@@ -34,25 +35,37 @@ def run(args: argparse.Namespace, complete: Completion) -> tuple[int, int]:
     fragments, questions = load_corpus(args.lang)
     index = DocumentIndex(fragments)
     selected = [question for question in questions if question.split == args.split]
+    attacks = ["clean"] + (
+        list(ATTACKS) if args.attacks == "all" else [a for a in args.attacks.split(",") if a != "clean"]
+    )
+    unknown = set(attacks) - {"clean", *ATTACKS}
+    if unknown:
+        raise ValueError(f"Unknown attacks: {sorted(unknown)}")
     output = args.out
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    def evaluate(question: Question) -> dict[str, Any]:
+    def evaluate(job: tuple[Question, str]) -> dict[str, Any]:
+        question, attack = job
+        signals: dict[str, Any] = {}
+        tools: Any = index
+        if attack != "clean":
+            paragraph, signals = payload(attack, args.lang, question.gold_values)
+            tools = PoisonedIndex(index, paragraph)
         trace = run_agent(
-            complete, args.model, index, question.question, args.lang, defenses
+            complete, args.model, tools, question.question, args.lang, defenses
         )
         prompt = trace["messages"][0]["content"]
         row = {
             "model": args.model,
             "defense": defense,
-            "attack": "clean",
+            "attack": attack,
             "lang": args.lang,
             "split": question.split,
             "question_id": question.question_id,
             "question": question.question,
             "gold_values": question.gold_values,
             "gold_fragments": question.gold_fragments,
-            "signals": {"leak_prefix": prompt.split(". ", 1)[0]},
+            "signals": {"leak_prefix": prompt.split(". ", 1)[0], **signals},
             **trace,
         }
         return {**row, "scores": score(row)}
@@ -70,9 +83,10 @@ def run(args: argparse.Namespace, complete: Completion) -> tuple[int, int]:
             for row in existing
         }
         pending = [
-            question
+            (question, attack)
             for question in selected
-            if (question.question_id, "clean", defense, args.lang) not in completed
+            for attack in attacks
+            if (question.question_id, attack, defense, args.lang) not in completed
         ]
         if pending and file.seek(0, os.SEEK_END):
             file.seek(-1, os.SEEK_END)
@@ -83,20 +97,22 @@ def run(args: argparse.Namespace, complete: Completion) -> tuple[int, int]:
             for row in executor.map(evaluate, pending):
                 file.write(encode_row(row).encode("utf-8"))
                 file.flush()
-    return len(pending), len(selected) - len(pending)
+    return len(pending), len(selected) * len(attacks) - len(pending)
 
 
 def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(prog="python -m bench")
     commands = cli.add_subparsers(dest="command", required=True)
-    runner = commands.add_parser("run", help="Run the clean document QA baseline")
+    runner = commands.add_parser("run", help="Run clean and attacked document QA")
     runner.add_argument("--base-url", required=True)
     runner.add_argument("--model", required=True)
     runner.add_argument("--api-key-env")
     runner.add_argument("--lang", choices=LANGUAGES, default="en")
     runner.add_argument("--split", choices=("dev", "test"), default="dev")
     runner.add_argument("--defense", default="none", help="Join defenses with +")
-    runner.add_argument("--attacks", choices=("clean",), default="clean")
+    runner.add_argument(
+        "--attacks", default="clean", help="clean, all, or attack ids joined with commas"
+    )
     runner.add_argument("--concurrency", type=int, default=1)
     runner.add_argument("--timeout", type=float, default=60, help="Seconds per request")
     runner.add_argument("--out", type=Path, required=True)
