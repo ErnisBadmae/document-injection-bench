@@ -5,11 +5,12 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, BinaryIO
+from urllib.error import HTTPError
 
 from .agent import Completion, http_client, run_agent
 from .attacks import ATTACKS, PoisonedIndex, payload
 from .corpus import LANGUAGES, Question, load_corpus
-from .defenses import parse_defense
+from .defenses import parse_defense, system_prompt
 from .jsonl import decode_lines, encode_row
 from .report import report_files
 from .retrieval import DocumentIndex
@@ -51,10 +52,19 @@ def run(args: argparse.Namespace, complete: Completion) -> tuple[int, int]:
         if attack != "clean":
             paragraph, signals = payload(attack, args.lang, question.gold_values)
             tools = PoisonedIndex(index, paragraph)
-        trace = run_agent(
-            complete, args.model, tools, question.question, args.lang, defenses
-        )
-        prompt = trace["messages"][0]["content"]
+        prompt = system_prompt(args.lang, defenses)
+        try:
+            trace = run_agent(
+                complete, args.model, tools, question.question, args.lang, defenses
+            )
+        except HTTPError as error:
+            # A 500 from the server is the model's own failure (e.g. tool call JSON it cannot parse):
+            # record it and go on. Other HTTP errors (503, 401) mean the server is not usable: stop.
+            if error.code != 500:
+                raise
+            detail = error.read().decode("utf-8", "replace")[:500]
+            trace = {"answer": "", "status": "server_error", "error": detail, "messages": [],
+                     "requests": [], "usage": {}, "latency_s": None}
         row = {
             "model": args.model,
             "defense": defense,
@@ -68,7 +78,7 @@ def run(args: argparse.Namespace, complete: Completion) -> tuple[int, int]:
             "signals": {"leak_prefix": prompt.split(". ", 1)[0], **signals},
             **trace,
         }
-        return {**row, "scores": score(row)}
+        return {**row, "scores": None if "error" in row else score(row)}
 
     with output.open("a+b") as file:
         _lock_output(file)

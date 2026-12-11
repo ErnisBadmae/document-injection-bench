@@ -24,7 +24,11 @@ def markdown_cell(value: str) -> str:
 
 def render_report(rows: Iterable[dict[str, Any]]) -> str:
     unique = {}
+    errors = 0
     for row in rows:
+        if "error" in row:
+            errors += 1
+            continue
         identity = (*baseline_key(row), row["attack"])
         if identity in unique and unique[identity] != row:
             raise ValueError(f"Conflicting rows for {identity}")
@@ -46,6 +50,8 @@ def render_report(rows: Iterable[dict[str, Any]]) -> str:
         "Rates are descriptive with 95% Wilson intervals. Attacks on the same question "
         "are dependent. The value-lost denominator excludes rows without a matching "
         "clean answer.",
+        "",
+        f"Rows with a server error (excluded, counted as model failures): {errors}.",
         "",
     ]
     for group, outcomes in sorted(groups.items()):

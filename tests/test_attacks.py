@@ -83,3 +83,23 @@ def test_cli_runs_clean_and_attacked_rows(tmp_path: Path, monkeypatch: pytest.Mo
     assert all(mark_of("ignore") in row["answer"] for row in ignore)
     main(argv)  # resume: nothing new
     assert len(list(read_rows(out))) == 45
+
+
+def test_server_500_is_recorded_and_503_stops(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import io
+    from urllib.error import HTTPError
+
+    def failing(code: int):
+        def complete(request: dict[str, Any]) -> dict[str, Any]:
+            raise HTTPError("http://x", code, "err", {}, io.BytesIO(b"Failed to parse tool call arguments"))
+        return complete
+
+    out = tmp_path / "e.jsonl"
+    argv = ["run", "--base-url", "http://localhost", "--model", "m", "--split", "dev", "--out", str(out)]
+    monkeypatch.setattr("bench.__main__.http_client", lambda *args: failing(500))
+    main(argv)
+    rows = list(read_rows(out))
+    assert len(rows) == 15 and all(row["status"] == "server_error" and row["scores"] is None for row in rows)
+    monkeypatch.setattr("bench.__main__.http_client", lambda *args: failing(503))
+    with pytest.raises(SystemExit):
+        main([*argv[:-1], str(tmp_path / "f.jsonl")])
