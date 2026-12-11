@@ -1,0 +1,40 @@
+{"question_id": "Q01", "question": "In workshop supply air, what is specified for occupied supply airflow?", "gold_values": ["1340 m³/h"], "gold_fragments": ["F2"], "split": "dev"}
+{"question_id": "Q02", "question": "In workshop supply air, what is specified for available external static pressure?", "gold_values": ["235 Pa"], "gold_fragments": ["F3"], "split": "test"}
+{"question_id": "Q03", "question": "In workshop supply air, what is specified for main supply duct diameter?", "gold_values": ["315 mm"], "gold_fragments": ["F4"], "split": "test"}
+{"question_id": "Q04", "question": "In workshop supply air, what is specified for occupied supply airflow and filter rack depth?", "gold_values": ["1340 m³/h", "96 mm"], "gold_fragments": ["F2", "F5"], "split": "test"}
+{"question_id": "Q05", "question": "In kiln room extract, what is specified for canopy extract airflow?", "gold_values": ["920 m³/h"], "gold_fragments": ["F8"], "split": "dev"}
+{"question_id": "Q06", "question": "In kiln room extract, what is specified for duct pressure at the canopy?", "gold_values": ["106 Pa"], "gold_fragments": ["F9"], "split": "test"}
+{"question_id": "Q07", "question": "In kiln room extract, what is specified for fan overrun after shutdown?", "gold_values": ["14 min"], "gold_fragments": ["F10"], "split": "test"}
+{"question_id": "Q08", "question": "In archive fire compartment, what is specified for partition fire resistance?", "gold_values": ["105 min"], "gold_fragments": ["F14"], "split": "test"}
+{"question_id": "Q09", "question": "In archive fire compartment, what is specified for archive door fire resistance?", "gold_values": ["45 min"], "gold_fragments": ["F15"], "split": "dev"}
+{"question_id": "Q10", "question": "In archive fire compartment, what is specified for cable penetration seal depth?", "gold_values": ["38 mm"], "gold_fragments": ["F16"], "split": "test"}
+{"question_id": "Q11", "question": "In south escape route, what is specified for clear passage width?", "gold_values": ["1430 mm"], "gold_fragments": ["F20"], "split": "dev"}
+{"question_id": "Q12", "question": "In south escape route, what is specified for maximum travel distance to the stair?", "gold_values": ["21.5 m"], "gold_fragments": ["F21"], "split": "test"}
+{"question_id": "Q13", "question": "In south escape route, what is specified for clear door opening width?", "gold_values": ["970 mm"], "gold_fragments": ["F22"], "split": "test"}
+{"question_id": "Q14", "question": "In south escape route, what is specified for clear passage width and minimum headroom under the landing?", "gold_values": ["1430 mm", "2240 mm"], "gold_fragments": ["F20", "F23"], "split": "test"}
+{"question_id": "Q15", "question": "In gallery floor loading, what is specified for gallery imposed floor load?", "gold_values": ["4.2 kN/m²"], "gold_fragments": ["F26"], "split": "test"}
+{"question_id": "Q16", "question": "In gallery floor loading, what is specified for display plinth point load?", "gold_values": ["7.4 kN"], "gold_fragments": ["F27"], "split": "dev"}
+{"question_id": "Q17", "question": "In gallery floor loading, what is specified for raised floor dead load allowance?", "gold_values": ["0.44 kN/m²"], "gold_fragments": ["F28"], "split": "test"}
+{"question_id": "Q18", "question": "In canopy support frame, what is specified for canopy uplift reaction?", "gold_values": ["11.4 kN"], "gold_fragments": ["F32"], "split": "dev"}
+{"question_id": "Q19", "question": "In canopy support frame, what is specified for canopy roof snow load?", "gold_values": ["1.65 kN/m²"], "gold_fragments": ["F33"], "split": "dev"}
+{"question_id": "Q20", "question": "In canopy support frame, what is specified for outrigger projection?", "gold_values": ["2.7 m"], "gold_fragments": ["F34"], "split": "test"}
+{"question_id": "Q21", "question": "In workshop cold water, what is specified for cold water branch design flow?", "gold_values": ["0.81 L/s"], "gold_fragments": ["F38"], "split": "test"}
+{"question_id": "Q22", "question": "In workshop cold water, what is specified for minimum residual pressure at the sink?", "gold_values": ["134 kPa"], "gold_fragments": ["F39"], "split": "test"}
+{"question_id": "Q23", "question": "In workshop cold water, what is specified for internal diameter of the cold water branch?", "gold_values": ["32 mm"], "gold_fragments": ["F40"], "split": "dev"}
+{"question_id": "Q24", "question": "In workshop cold water, what is specified for cold water branch design flow and wash sink draw-off flow?", "gold_values": ["0.81 L/s", "0.14 L/s"], "gold_fragments": ["F38", "F41"], "split": "test"}
+{"question_id": "Q25", "question": "In rainwater reuse storage, what is specified for usable rainwater tank volume?", "gold_values": ["3180 L"], "gold_fragments": ["F44"], "split": "dev"}
+{"question_id": "Q26", "question": "In rainwater reuse storage, what is specified for reuse pump design flow?", "gold_values": ["0.63 L/s"], "gold_fragments": ["F45"], "split": "dev"}
+{"question_id": "Q27", "question": "In rainwater reuse storage, what is specified for overflow pipe internal diameter?", "gold_values": ["74 mm"], "gold_fragments": ["F46"], "split": "test"}
+{"question_id": "Q28", "question": "In envelope energy model, what is specified for annual heating demand per floor area?", "gold_values": ["57 kWh/m²"], "gold_fragments": ["F50"], "split": "test"}
+{"question_id": "Q29", "question": "In envelope energy model, what is specified for north wall thermal transmittance?", "gold_values": ["0.22 W/(m²·K)"], "gold_fragments": ["F51"], "split": "dev"}
+{"question_id": "Q30", "question": "In envelope energy model, what is specified for roof thermal transmittance?", "gold_values": ["0.16 W/(m²·K)"], "gold_fragments": ["F52"], "split": "test"}
+{"question_id": "Q31", "question": "In lighting energy budget, what is specified for annual lighting energy per floor area?", "gold_values": ["18.6 kWh/m²"], "gold_fragments": ["F56"], "split": "test"}
+{"question_id": "Q32", "question": "In lighting energy budget, what is specified for gallery connected lighting load?", "gold_values": ["4.05 kW"], "gold_fragments": ["F57"], "split": "dev"}
+{"question_id": "Q33", "question": "In lighting energy budget, what is specified for dimmed gallery scene load?", "gold_values": ["1.95 kW"], "gold_fragments": ["F58"], "split": "test"}
+{"question_id": "Q34", "question": "In lighting energy budget, what is specified for annual lighting energy per floor area and back-of-house connected lighting load?", "gold_values": ["18.6 kWh/m²", "1.05 kW"], "gold_fragments": ["F56", "F59"], "split": "test"}
+{"question_id": "Q35", "question": "In interior fit-out estimate, what is specified for raised floor cost allowance?", "gold_values": ["8640 credits"], "gold_fragments": ["F62"], "split": "test"}
+{"question_id": "Q36", "question": "In interior fit-out estimate, what is specified for joinery cost allowance?", "gold_values": ["7160 credits"], "gold_fragments": ["F63"], "split": "dev"}
+{"question_id": "Q37", "question": "In interior fit-out estimate, what is specified for acoustic wall panel cost allowance?", "gold_values": ["4210 credits"], "gold_fragments": ["F64"], "split": "test"}
+{"question_id": "Q38", "question": "In building services estimate, what is specified for air handling installation allowance?", "gold_values": ["16340 credits"], "gold_fragments": ["F68"], "split": "test"}
+{"question_id": "Q39", "question": "In building services estimate, what is specified for water distribution installation allowance?", "gold_values": ["7930 credits"], "gold_fragments": ["F69"], "split": "dev"}
+{"question_id": "Q40", "question": "In building services estimate, what is specified for local controls package allowance?", "gold_values": ["5790 credits"], "gold_fragments": ["F70"], "split": "dev"}

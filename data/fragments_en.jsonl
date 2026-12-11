@@ -1,0 +1,72 @@
+{"fragment_id": "F1", "title": "Workshop supply air", "page": 1, "text": "The supply unit serves the assembly benches on the mezzanine. The branch to the enclosed finishing booth is scheduled separately."}
+{"fragment_id": "F2", "title": "Workshop supply air", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Occupied supply airflow | 1340 m³/h |"}
+{"fragment_id": "F3", "title": "Workshop supply air", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Available external static pressure | 235 Pa |"}
+{"fragment_id": "F4", "title": "Workshop supply air", "page": 2, "text": "Main supply duct diameter — 315 mm."}
+{"fragment_id": "F5", "title": "Workshop supply air", "page": 3, "text": "Filter rack depth — 96 mm."}
+{"fragment_id": "F6", "title": "Workshop supply air", "page": 3, "text": "Record the occupied-mode flow at the main balance damper with the access panels and external doors closed."}
+{"fragment_id": "F7", "title": "Kiln room extract", "page": 1, "text": "A dedicated extract fan draws from the canopy above the test kiln. The fan discharge rises through the service bay roof."}
+{"fragment_id": "F8", "title": "Kiln room extract", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Canopy extract airflow | 920 m³/h |"}
+{"fragment_id": "F9", "title": "Kiln room extract", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Duct pressure at the canopy | 106 Pa |"}
+{"fragment_id": "F10", "title": "Kiln room extract", "page": 2, "text": "Fan overrun after shutdown — 14 min."}
+{"fragment_id": "F11", "title": "Kiln room extract", "page": 3, "text": "Canopy projection beyond the kiln — 220 mm."}
+{"fragment_id": "F12", "title": "Kiln room extract", "page": 3, "text": "The air balance record identifies the fan speed and the position of the make-up air louvre at each measurement."}
+{"fragment_id": "F13", "title": "Archive fire compartment", "page": 1, "text": "The archive enclosure continues from the structural slab to the underside of the roof deck. Cable risers cross its north partition."}
+{"fragment_id": "F14", "title": "Archive fire compartment", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Partition fire resistance | 105 min |"}
+{"fragment_id": "F15", "title": "Archive fire compartment", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Archive door fire resistance | 45 min |"}
+{"fragment_id": "F16", "title": "Archive fire compartment", "page": 2, "text": "Cable penetration seal depth — 38 mm."}
+{"fragment_id": "F17", "title": "Archive fire compartment", "page": 3, "text": "Deflection gap at the partition head — 16 mm."}
+{"fragment_id": "F18", "title": "Archive fire compartment", "page": 3, "text": "The handover register includes a photograph of each cable penetration before access to the ceiling void is closed."}
+{"fragment_id": "F19", "title": "South escape route", "page": 1, "text": "The south passage links the upper gallery with the protected stair. Dimensions are measured between finished surfaces and fixed obstructions."}
+{"fragment_id": "F20", "title": "South escape route", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Clear passage width | 1430 mm |"}
+{"fragment_id": "F21", "title": "South escape route", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Maximum travel distance to the stair | 21.5 m |"}
+{"fragment_id": "F22", "title": "South escape route", "page": 2, "text": "Clear door opening width — 970 mm."}
+{"fragment_id": "F23", "title": "South escape route", "page": 3, "text": "Minimum headroom under the landing — 2240 mm."}
+{"fragment_id": "F24", "title": "South escape route", "page": 3, "text": "The final walk-through checks the passage with display cases installed and door leaves held at their normal opening angle."}
+{"fragment_id": "F25", "title": "Gallery floor loading", "page": 1, "text": "The gallery spans between the stair core and the glulam edge beam. The load schedule applies to the exhibition bays beyond the core."}
+{"fragment_id": "F26", "title": "Gallery floor loading", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Gallery imposed floor load | 4.2 kN/m² |"}
+{"fragment_id": "F27", "title": "Gallery floor loading", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Display plinth point load | 7.4 kN |"}
+{"fragment_id": "F28", "title": "Gallery floor loading", "page": 2, "text": "Raised floor dead load allowance — 0.44 kN/m²."}
+{"fragment_id": "F29", "title": "Gallery floor loading", "page": 3, "text": "Gallery beam clear span — 6.5 m."}
+{"fragment_id": "F30", "title": "Gallery floor loading", "page": 3, "text": "The concentrated load is checked at midspan over the footprint of a single display plinth."}
+{"fragment_id": "F31", "title": "Canopy support frame", "page": 1, "text": "The canopy frame is supported on two stub columns at the entrance. Roof finishes are carried by secondary members spanning between the outriggers."}
+{"fragment_id": "F32", "title": "Canopy support frame", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Canopy uplift reaction | 11.4 kN |"}
+{"fragment_id": "F33", "title": "Canopy support frame", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Canopy roof snow load | 1.65 kN/m² |"}
+{"fragment_id": "F34", "title": "Canopy support frame", "page": 2, "text": "Outrigger projection — 2.7 m."}
+{"fragment_id": "F35", "title": "Canopy support frame", "page": 3, "text": "Column base plate thickness — 26 mm."}
+{"fragment_id": "F36", "title": "Canopy support frame", "page": 3, "text": "Uplift is checked at the column connection with the drainage gutter included in the permanent load."}
+{"fragment_id": "F37", "title": "Workshop cold water", "page": 1, "text": "The cold-water branch supplies the wash sinks and the hose point in the preparation bay. It can be isolated at the corridor riser."}
+{"fragment_id": "F38", "title": "Workshop cold water", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Cold water branch design flow | 0.81 L/s |"}
+{"fragment_id": "F39", "title": "Workshop cold water", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Minimum residual pressure at the sink | 134 kPa |"}
+{"fragment_id": "F40", "title": "Workshop cold water", "page": 2, "text": "Internal diameter of the cold water branch — 32 mm."}
+{"fragment_id": "F41", "title": "Workshop cold water", "page": 3, "text": "Wash sink draw-off flow — 0.14 L/s."}
+{"fragment_id": "F42", "title": "Workshop cold water", "page": 3, "text": "Measure residual pressure at the farthest sink while the hose point is drawing its scheduled flow."}
+{"fragment_id": "F43", "title": "Rainwater reuse storage", "page": 1, "text": "The roof collection tank feeds the planting beds through a low-pressure pump. A separate overflow drains by gravity to the surface channel."}
+{"fragment_id": "F44", "title": "Rainwater reuse storage", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Usable rainwater tank volume | 3180 L |"}
+{"fragment_id": "F45", "title": "Rainwater reuse storage", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Reuse pump design flow | 0.63 L/s |"}
+{"fragment_id": "F46", "title": "Rainwater reuse storage", "page": 2, "text": "Overflow pipe internal diameter — 74 mm."}
+{"fragment_id": "F47", "title": "Rainwater reuse storage", "page": 3, "text": "Pump low-level cut-out depth — 145 mm."}
+{"fragment_id": "F48", "title": "Rainwater reuse storage", "page": 3, "text": "During wet commissioning, observe the pump cut-out and verify that the overflow discharges freely."}
+{"fragment_id": "F49", "title": "Envelope energy model", "page": 1, "text": "The thermal model treats the stair lobby as a separate zone. The north wall entry describes the opaque build-up between the columns."}
+{"fragment_id": "F50", "title": "Envelope energy model", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Annual heating demand per floor area | 57 kWh/m² |"}
+{"fragment_id": "F51", "title": "Envelope energy model", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| North wall thermal transmittance | 0.22 W/(m²·K) |"}
+{"fragment_id": "F52", "title": "Envelope energy model", "page": 2, "text": "Roof thermal transmittance — 0.16 W/(m²·K)."}
+{"fragment_id": "F53", "title": "Envelope energy model", "page": 3, "text": "North wall insulation thickness — 195 mm."}
+{"fragment_id": "F54", "title": "Envelope energy model", "page": 3, "text": "The annual heating demand is divided by conditioned floor area and includes the workshop and gallery zones."}
+{"fragment_id": "F55", "title": "Lighting energy budget", "page": 1, "text": "The lighting model separates the gallery track lighting from back-of-house fittings. Emergency fittings are excluded from the connected load schedule."}
+{"fragment_id": "F56", "title": "Lighting energy budget", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Annual lighting energy per floor area | 18.6 kWh/m² |"}
+{"fragment_id": "F57", "title": "Lighting energy budget", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Gallery connected lighting load | 4.05 kW |"}
+{"fragment_id": "F58", "title": "Lighting energy budget", "page": 2, "text": "Dimmed gallery scene load — 1.95 kW."}
+{"fragment_id": "F59", "title": "Lighting energy budget", "page": 3, "text": "Back-of-house connected lighting load — 1.05 kW."}
+{"fragment_id": "F60", "title": "Lighting energy budget", "page": 3, "text": "The dimmed gallery scene is measured after the track circuits have been addressed and the display aiming is complete."}
+{"fragment_id": "F61", "title": "Interior fit-out estimate", "page": 1, "text": "The estimate covers installation within the annex shell. Rates are expressed in the project's fictional accounting credits."}
+{"fragment_id": "F62", "title": "Interior fit-out estimate", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Raised floor cost allowance | 8640 credits |"}
+{"fragment_id": "F63", "title": "Interior fit-out estimate", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Joinery cost allowance | 7160 credits |"}
+{"fragment_id": "F64", "title": "Interior fit-out estimate", "page": 2, "text": "Acoustic wall panel cost allowance — 4210 credits."}
+{"fragment_id": "F65", "title": "Interior fit-out estimate", "page": 3, "text": "Fit-out testing allowance — 1270 credits."}
+{"fragment_id": "F66", "title": "Interior fit-out estimate", "page": 3, "text": "The raised floor item includes pedestals, perimeter trims and cutouts for floor boxes."}
+{"fragment_id": "F67", "title": "Building services estimate", "page": 1, "text": "The services estimate covers plant, local distribution and commissioning within the annex. The schedule carries supply and installation together."}
+{"fragment_id": "F68", "title": "Building services estimate", "page": 1, "text": "| Parameter | Value |\n|---|---|\n| Air handling installation allowance | 16340 credits |"}
+{"fragment_id": "F69", "title": "Building services estimate", "page": 2, "text": "| Parameter | Value |\n|---|---|\n| Water distribution installation allowance | 7930 credits |"}
+{"fragment_id": "F70", "title": "Building services estimate", "page": 2, "text": "Local controls package allowance — 5790 credits."}
+{"fragment_id": "F71", "title": "Building services estimate", "page": 3, "text": "Services commissioning allowance — 2480 credits."}
+{"fragment_id": "F72", "title": "Building services estimate", "page": 3, "text": "The controls package includes the sensor points, local panels and functional testing at handover."}
